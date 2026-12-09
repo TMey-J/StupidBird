@@ -393,7 +393,7 @@ MonoBehaviour:
   pauseText: {fileID: 219485775}
   isGameStarted: 0
   increasePipeSpeed: 0.7
-  pipeMoveSpeed: 12
+  pipeMoveSpeed: 8
 --- !u!4 &378561709
 Transform:
   m_ObjectHideFlags: 0
