@@ -228,7 +228,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.65, y: 8.63}
+  m_Size: {x: 1.49, y: 8.27}
   m_EdgeRadius: 0
 --- !u!1 &7862352187439065840
 GameObject:
@@ -278,6 +278,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   DestroyZone: -32
+  hightOffset: 8
+  goUp: 0
   logicScript: {fileID: 0}
 --- !u!1 &8393877510640374809
 GameObject:
@@ -405,7 +407,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.13, y: 0}
+  m_Offset: {x: -0.22, y: 0}
   m_SpriteTilingProperty:
     border: {x: 1.28, y: 0, z: 0.28, w: 0}
     pivot: {x: 0.6215048, y: 0.48789442}
@@ -415,5 +417,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.65, y: 8.63}
+  m_Size: {x: 1.37, y: 8.54}
   m_EdgeRadius: 0

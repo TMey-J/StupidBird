@@ -5,8 +5,8 @@ using UnityEngine.UI;
 
 public class LogicScript : MonoBehaviour
 {
-    public int Score;
-    public Text ScoreText;
+    public int score;
+    public Text scoreText;
     public Text lastScoureText;
     public Text bestScoureText;
     public GameObject gameOverScreen;
@@ -14,6 +14,7 @@ public class LogicScript : MonoBehaviour
     public bool isGameStarted;
     public float increasePipeSpeed = 1.0f;
     public float pipeMoveSpeed = 5;
+    public int playerHealth = 0;
 
     private void Start()
     {
@@ -39,11 +40,11 @@ public class LogicScript : MonoBehaviour
         pauseText.SetActive(false); // Hide the start text
     }
     [ContextMenu("Increase Score")]
-    public void addScore(int ScoreToAdd)
+    public void addScore(int scoreToAdd)
     {
-        Score += ScoreToAdd;
-        ScoreText.text = Score.ToString();
-        if (Score % 5 == 0)
+        score += scoreToAdd;
+        scoreText.text = score.ToString();
+        if (score % 5 == 0)
         {
             pipeMoveSpeed += increasePipeSpeed;
         }
@@ -53,7 +54,7 @@ public class LogicScript : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
-    private void Pause()
+    public void Pause()
     {
         Time.timeScale = 0f;
         isGameStarted = false;
@@ -62,17 +63,16 @@ public class LogicScript : MonoBehaviour
     public void GameOver()
     {
         Time.timeScale = 0f;
-        PlayerPrefs.SetInt("LastScore", Score);
+        PlayerPrefs.SetInt("LastScore", score);
         var bestScoure=PlayerPrefs.GetInt("BestScore", 0);
-        Debug.Log(bestScoure);
-        if (Score > bestScoure)
+        if (score > bestScoure)
         {
-            PlayerPrefs.SetInt("BestScore", Score);
+            PlayerPrefs.SetInt("BestScore", score);
             PlayerPrefs.Save();
-            bestScoure = Score;
+            bestScoure = score;
         }
         
-        lastScoureText.text = $"LastScore: {Score}";
+        lastScoureText.text = $"LastScore: {score}";
         bestScoureText.text = $"BestScore: {bestScoure}";
         gameOverScreen.SetActive(true);
     }
