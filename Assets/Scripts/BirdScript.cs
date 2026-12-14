@@ -7,25 +7,31 @@ public class BirdScript : MonoBehaviour
     public Rigidbody2D rb;
     public float velocity=14;
     public LogicScript logicScript;
+    private Animator anim;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        anim = GetComponent<Animator>();
         logicScript = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        anim.SetBool("isFly", false);
         Vector3 viewportPos = Camera.main.WorldToViewportPoint(transform.position);
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
+            anim.SetBool("isFly", true);
             rb.linearVelocity=Vector2.up*velocity;
         }
-        if(viewportPos.y<0 || viewportPos.y > 1)
+        if (viewportPos.y<0 || viewportPos.y > 1)
         {
             logicScript.GameOver();
         }
+        
+
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
